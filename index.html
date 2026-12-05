@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>German Flashcards</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">German Flashcards</div>
+    <nav class="nav" aria-label="Primary">
+      <button id="nav-study" class="nav-btn active" type="button">Study</button>
+      <button id="nav-settings" class="nav-btn" type="button">Settings</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="loading-state" class="status-card">
+      <p>Loading SQLite database…</p>
+    </div>
+
+    <section id="study-view" class="view hidden" aria-label="Study flashcards">
+      <div class="study-meta">
+        <span id="card-progress" class="pill">0 / 0</span>
+        <span id="memorized-count" class="pill pill-muted">0 memorized</span>
+      </div>
+
+      <div id="card-stage" class="card-stage">
+        <div
+          id="flashcard"
+          class="flashcard"
+          role="button"
+          tabindex="0"
+          aria-label="Flip flashcard"
+        >
+          <div class="card-face card-front">
+            <span class="face-label">English</span>
+            <p id="card-english" class="card-text"></p>
+            <span class="flip-hint">Click or press Space to flip</span>
+          </div>
+          <div class="card-face card-back">
+            <span class="face-label">Deutsch</span>
+            <p id="card-german" class="card-text"></p>
+            <span class="flip-hint">Click or press Space to flip back</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-state" class="status-card hidden">
+        <h2>All words memorized!</h2>
+        <p>You've hidden every card in the deck. Open Settings to uncheck words and study them again.</p>
+        <button id="empty-open-settings" class="btn btn-primary" type="button">Open Settings</button>
+      </div>
+
+      <div id="study-controls" class="controls">
+        <div class="controls-row">
+          <button id="btn-prev" class="btn" type="button">← Previous</button>
+          <button id="btn-flip" class="btn" type="button">Flip</button>
+          <button id="btn-next" class="btn" type="button">Next →</button>
+        </div>
+        <div class="controls-row">
+          <button id="btn-shuffle" class="btn" type="button">Shuffle Deck</button>
+          <button id="btn-memorized" class="btn btn-success" type="button">✓ Mark as Memorized</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings-view" class="view hidden" aria-label="Vocabulary settings">
+      <div class="settings-header">
+        <div>
+          <h1>Vocabulary Settings</h1>
+          <p class="subtitle">Checked words are marked as memorized and hidden from Study. Uncheck any word to bring it back.</p>
+        </div>
+        <button id="btn-reset-all" class="btn btn-danger" type="button">Reset All</button>
+      </div>
+
+      <div class="settings-toolbar">
+        <input
+          id="settings-search"
+          class="search-input"
+          type="search"
+          placeholder="Search English or German…"
+          aria-label="Search vocabulary"
+        />
+        <div class="filter-group" role="group" aria-label="Filter words">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="memorized" type="button">Hidden</button>
+          <button class="filter-btn" data-filter="active" type="button">Active</button>
+        </div>
+      </div>
+
+      <div id="settings-summary" class="settings-summary"></div>
+      <ul id="word-list" class="word-list"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.11.0/dist/sql-wasm.js"></script>
+  <script src="./vocab.js"></script>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
